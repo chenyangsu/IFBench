@@ -320,9 +320,8 @@ class ConjunctionCountChecker(Instruction):
 		# Split the text into words
 		words = value.split()
 		# Count the number of coordinating conjunctions
-		conjunctions = [word for word in words if
-						word.strip(''.join(string.punctuation) + ' ').lower() in ['and', 'but', 'for', 'nor', 'or',
-																				  'so', 'yet']]
+		words = [word.strip(''.join(string.punctuation) + ' ').lower() for word in words]
+		conjunctions = [word for word in words if word in ['and', 'but', 'for', 'nor', 'or', 'so', 'yet']]
 		unique_conjunctions = set(conjunctions)
 		return len(unique_conjunctions) >= self._num_conjunctions
 

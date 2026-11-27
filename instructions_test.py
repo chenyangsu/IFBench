@@ -109,6 +109,17 @@ class InstructionsTest(parameterized.TestCase):
         with self.subTest('test with TEST_CONJ'):
             self.assertTrue(instruction.check_following(self.TEST_CONJ))
 
+    @parameterized.parameters(
+        ('And we left. Rain and wind came. Snow fell and, later, hail.', False),
+        ('So we left, so we came back. SO, again.', False),
+        ('We left but returned, and stayed or slept.', True),
+        ('But we left, AND returned; or did we?', True),
+    )
+    def test_conj_count_distinct_words(self, value, expected):
+        instruction = instructions.ConjunctionCountChecker('count:conjunctions')
+        instruction.build_description(small_n=3)
+        self.assertIs(instruction.check_following(value), expected)
+
     TEST_PERSON_NAMES = """Abigail, Gabriel, Nora"""
     TEST_PERSON_NAMES_47 = """Certainly! Here are 47 notable individuals Jackson, Olivia, Noah, Ava, Lucas, Isabella, Mason, Mia, Ethan, Charlotte, Alexander, Amelia, Benjamin, Harper, Leo, Zoe, Daniel, Chloe, Samuel, Lily, Matthew, Grace, Owen, Abigail, Gabriel, Ella, Jacob, Scarlett, Nathan, Victoria, Elijah, Layla, Nicholas, Audrey, David, Hannah, Christopher, Penelope, Thomas, Nora, Andrew, Aria, Joseph, Claire, Ryan, Stella, Jonathan"""
     TEST_PERSON_NAMES_47_FALSE = """Certainly! Here’s a list of individuals: Audrey, Ben, Yanai, Ryan."""
